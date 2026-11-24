@@ -53,6 +53,10 @@ builtins.seq [ lib config userInfo ] {
     computerName = "Soh's Mac mini";
   };
 
+  security.pam.services.sudo_local = {
+    touchIdAuth = false;
+  };
+
   system.defaults.dock.persistent-apps = [
     "/System/Applications/Calendar.app"
     "/System/Applications/Contacts.app"

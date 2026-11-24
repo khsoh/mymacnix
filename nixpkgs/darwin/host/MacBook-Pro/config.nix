@@ -103,6 +103,10 @@ builtins.seq [ lib ] {
     computerName = "MacBook-Pro";
   };
 
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+  };
+
   system.defaults.dock.persistent-apps = [
     "/System/Applications/Calendar.app"
     "/System/Applications/Contacts.app"
