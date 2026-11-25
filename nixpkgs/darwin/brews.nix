@@ -84,6 +84,10 @@ builtins.seq [ pkgs lib ] {
         greedy = true;
       }
       {
+        name = "onedrive";
+        greedy = true;
+      }
+      {
         name = "zoom";
         greedy = true;
       }
