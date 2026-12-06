@@ -46,6 +46,20 @@ builtins.seq [ lib config userInfo ] {
     }
   ];
 
+  homebrew.taps = [
+    {
+      name = "takihito/tap";
+      trusted = true;
+    }
+  ];
+
+  homebrew.brews = [
+    {
+      name = "takihito/tap/glasp";
+      trusted = true;
+    }
+  ];
+
   ## Host-specific info for networking
   networking = {
     hostName = "Sohs-Mac-mini";
