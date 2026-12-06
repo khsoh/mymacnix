@@ -97,11 +97,17 @@ builtins.seq [ lib ] {
   ];
 
   homebrew.taps = [
-    "takihito/tap"
+    {
+      name = "takihito/tap";
+      trusted = true;
+    }
   ];
 
   homebrew.brews = [
-    "takihito/tap/glasp"
+    {
+      name = "takihito/tap/glasp";
+      trusted = true;
+    }
   ];
 
   ## Host-specific info for networking
