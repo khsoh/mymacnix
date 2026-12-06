@@ -573,6 +573,13 @@ builtins.seq [ user ] {
       signer = "${Helpers.getMacBundleAppName pkgs._1password-gui}/Contents/MacOS/op-ssh-sign";
     };
 
+    # Global safe net so no secrets get leaked into git
+    ignores = [
+      ".env"
+      ".glasp/"
+      ".clasprc.json"
+      ".DS_Store"
+    ];
   };
 
   programs.kitty = lib.mkIf hasTermKitty {
@@ -781,6 +788,12 @@ builtins.seq [ user ] {
       update-notifier = false;
     };
   };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   ### Setup the user-specific launch agents
   launchd.enable = true;
 
