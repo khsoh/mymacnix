@@ -44,6 +44,9 @@ builtins.seq [ lib config userInfo ] {
       name = "discord";
       greedy = true;
     }
+    {
+      name = "lumo";
+    }
   ];
 
   homebrew.taps = [

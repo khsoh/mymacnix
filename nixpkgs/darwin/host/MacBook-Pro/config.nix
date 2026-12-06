@@ -90,6 +90,9 @@ builtins.seq [ lib ] {
       name = "bazecor";
       greedy = true;
     }
+    {
+      name = "lumo";
+    }
     # {
     #   name = "ibkr";
     #   greedy = true;
