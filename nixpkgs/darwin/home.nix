@@ -405,6 +405,7 @@ builtins.seq [ user ] {
     enable = true;
 
     settings = {
+      init.defaultBranch = "main";
       alias = {
         co = "checkout";
         ci = "commit";
