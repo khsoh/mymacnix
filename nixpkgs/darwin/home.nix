@@ -579,6 +579,8 @@ builtins.seq [ user ] {
       ".glasp/"
       ".clasprc.json"
       ".DS_Store"
+      ".envrc"
+      ".direnv/"
     ];
   };
 
