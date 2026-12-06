@@ -17,10 +17,6 @@ let
   };
 in
 builtins.seq [ config osConfig pkgs user lib ] {
-  home.sessionVariables = {
-    GLASP_AUTH = "${config.xdg.configHome}/glasp/personal.json";
-  };
-
   # Places the extracted @types/google-apps-script folder cleanly into ~/.local/share/types
   home.file.".local/share/types/google-apps-script" = {
     source = gasTypes;
