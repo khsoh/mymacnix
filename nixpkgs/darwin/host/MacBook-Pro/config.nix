@@ -90,10 +90,18 @@ builtins.seq [ lib ] {
       name = "bazecor";
       greedy = true;
     }
-    {
-      name = "ibkr";
-      greedy = true;
-    }
+    # {
+    #   name = "ibkr";
+    #   greedy = true;
+    # }
+  ];
+
+  homebrew.taps = [
+    "takihito/tap"
+  ];
+
+  homebrew.brews = [
+    "takihito/tap/glasp"
   ];
 
   ## Host-specific info for networking
