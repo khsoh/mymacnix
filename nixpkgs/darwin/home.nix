@@ -580,7 +580,6 @@ builtins.seq [ user ] {
       ".glasp/"
       ".clasprc.json"
       ".DS_Store"
-      ".envrc"
       ".direnv/"
     ];
   };
@@ -791,6 +790,10 @@ builtins.seq [ user ] {
       update-notifier = false;
     };
   };
+
+  home.packages = with pkgs; [
+    typescript # Provides the `tsc` and `tsserver` binaries
+  ];
 
   programs.direnv = {
     enable = true;
