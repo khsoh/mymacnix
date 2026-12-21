@@ -719,8 +719,6 @@ in
   # Add sudo_local security services
   security.pam.services.sudo_local = {
     enable = true;
-    reattach = true;
-    watchIdAuth = true;
   };
 
   # configure sudoers to allow %admin to execute the following sudo commands without password

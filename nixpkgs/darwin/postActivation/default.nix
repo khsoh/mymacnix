@@ -12,6 +12,7 @@ in
     ./checkPinnedPkgs.nix
     ./masAppsOutdated.nix
     ./brewCleanup.nix
+    ./checkAppleWatch.nix
   ];
 
   # Setup ANSI terminal control variables - should appear before other postActivation.text

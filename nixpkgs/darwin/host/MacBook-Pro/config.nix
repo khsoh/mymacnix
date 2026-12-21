@@ -121,6 +121,8 @@ builtins.seq [ lib ] {
   };
 
   security.pam.services.sudo_local = {
+    reattach = true;
+    watchIdAuth = true;
     touchIdAuth = true;
   };
 
