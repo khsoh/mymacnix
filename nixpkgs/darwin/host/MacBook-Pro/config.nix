@@ -93,10 +93,10 @@ builtins.seq [ lib ] {
     {
       name = "lumo";
     }
-    # {
-    #   name = "ibkr";
-    #   greedy = true;
-    # }
+    {
+      name = "ibkr";
+      greedy = true;
+    }
   ];
 
   homebrew.taps = [
