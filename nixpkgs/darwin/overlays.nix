@@ -37,7 +37,25 @@ let
     #   # Optional: Add a description or version tag for clarity
     #   desc = "Used older neovide";
     # };
+    "gfxstream" = {
+      url = <nixpkgs>;
+      ignoredCommits = [
+        "f4b8fa8a823e"
+      ];
+      postPatch = ''
+        substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
+          --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
+      '';
+    };
   };
+
+  # Pull a commit hash out of a GitHub /archive/<sha>.tar.gz URL, if there is one
+  commitFromUrl =
+    url:
+    let
+      m = builtins.match ".*/archive/([0-9a-f]+)(\\.tar\\.gz)?" url;
+    in
+    if m == null then null else builtins.head m;
 
   # 2. Helper function to create the override logic for a single package
   # This takes the package name, the source config, and the original package
@@ -80,25 +98,68 @@ let
       # Get the original package from the current channel (prev)
       originalPkg = prev.${pkgName};
 
-      # Ensure passthru exists
-      existingPassthru = originalPkg.passthru or { };
+      # --- NEW: describe the nixpkgs this package is actually built from ---
+      pinnedLib = pinnedPkgs.lib;
+      urlCommit = if builtins.isString srcConfig.url then commitFromUrl srcConfig.url else null;
+      revision =
+        let
+          fromLib =
+            if pinnedLib.trivial ? revisionWithDefault then
+              pinnedLib.trivial.revisionWithDefault null
+            else
+              null;
+        in
+        if fromLib != null then
+          fromLib
+        else if urlCommit != null then
+          urlCommit
+        else
+          "unknown";
+
+      nixpkgsInfo = {
+        inherit revision;
+        version = pinnedLib.version;
+        # what you put in the sources attrset (URL or <nixpkgs> store path)
+        url = toString srcConfig.url;
+        # the store path of the nixpkgs tree that was imported
+        path = toString nixpkgsSource;
+        # convenient one-liner for logs / activation scripts
+        label =
+          if builtins.isPath srcConfig.url then
+            "nixpkgs ${pinnedLib.version} (${toString nixpkgsSource})"
+          else
+            "nixpkgs ${pinnedLib.version} @ ${srcConfig.url}";
+      };
     in
     # Apply the override
     pinnedPkg.overrideAttrs (old: {
-      passthru = existingPassthru // {
-        ignoredCommits = srcConfig.ignoredCommits;
-      };
+      passthru =
+        (originalPkg.passthru or { })
+        // (old.passthru or { })
+        // {
+          ignoredCommits = srcConfig.ignoredCommits;
+          nixpkgs = nixpkgsInfo;
+        };
+      postPatch = (old.postPatch or "") + (srcConfig.postPatch or "");
     });
 
   # 3. Construct the final overlay function
   # We iterate over our sources map and build the attribute set
   overlayFn =
     final: prev:
-    builtins.listToAttrs (
-      map (pkgName: {
-        name = pkgName;
-        value = mkOverride pkgName sources.${pkgName} prev;
-      }) (builtins.attrNames sources)
-    );
+    let
+      overlaid = builtins.listToAttrs (
+        map (pkgName: {
+          name = pkgName;
+          value = mkOverride pkgName sources.${pkgName} prev;
+        }) (builtins.attrNames sources)
+      );
+    in
+    overlaid
+    // {
+      # Optional convenience: pkgName -> nixpkgs info, so the activation
+      # script can iterate without hard-coding package names.
+      overlaidNixpkgsInfo = builtins.mapAttrs (_: pkg: pkg.passthru.nixpkgs) overlaid;
+    };
 in
 [ overlayFn ]
