@@ -16,6 +16,9 @@ in
     lib.mkAfter (
       # bash
       ''
+        # shellcheck disable=SC2059
+        printf "''${GREEN}''${BOLD}======== Checking overlaid nixpkgs whether these may be removed ========''${ESC}\n"
+
         LATESTREV=$(curl -sIL --connect-timeout 20 \
           --retry 3 \
           --retry-delay 10 \
@@ -32,7 +35,7 @@ in
         fi
         in_closure() { printf '%s\n' "$CLOSURE" | grep -qxF -- "$1"; }
       ''
-      + builtins.concatStringsSep "\n" (
+      + (builtins.concatStringsSep "\n" (
         map (
           name:
           let
@@ -60,7 +63,7 @@ in
           # bash
           ''
             # shellcheck disable=SC2059
-            printf "Overlaid package ${pkg.name} with label ${info.label} and commit ${info.revision} (ignored: ${lib.concatStringsSep " " commits})\n"
+            printf "''${BLUE}''${BOLD}==>''${ESC} Overlaid package ${pkg.name} with label ${info.label} and commit ${info.revision} (ignored: ${lib.concatStringsSep " " commits})\n"
 
             # if the closure could not be determined, don't claim the package is unused
             USED=true
@@ -68,11 +71,13 @@ in
               USED=false
               ${closureCheck}
             else
-              printf "  could not read the system closure; skipping usage check\n"
+              # shellcheck disable=SC2059
+              printf "''${RED}''${BOLD}===>''${ESC}  could not read the system closure; skipping usage check\n"
             fi
 
             if [ "$USED" = false ]; then
-              printf "  not in the runtime closure of the system (build-time input only, or not used)\n"
+              # shellcheck disable=SC2059
+              printf "''${RED}''${BOLD}===>''${ESC}  not in the runtime closure of the system (build-time input only, or not used)\n"
             else
               FOUND=false
               ${commitCheck}
@@ -81,12 +86,15 @@ in
                 # shellcheck disable=SC2059
                 printf "''${RED}''${BOLD}======== ${pkg.name} NOT YET tested with latest nixpkgs ($LATESTREV) without the overlay ========''${ESC}\n"
                 # shellcheck disable=SC2059
-                printf "''${RED}''${BOLD}==>''${ESC} Consider removing the overlay for the package and testing package with latest nixpkgs revision.\n"
+                printf "''${RED}''${BOLD}===>''${ESC} Consider removing the overlay for the package and testing package with latest nixpkgs revision.\n"
               fi
             fi
           ''
         ) overlaidNames
-      )
+      ))
+      + ''
+        echo ""
+      ''
     )
   );
 }

@@ -30,6 +30,8 @@
 
             # shellcheck disable=SC2059
             printf "''${BLUE}''${BOLD}==>''${ESC} Completed checking Appled Watch Auto Unlock status\n"
+
+            echo ""
           ''
       );
 }

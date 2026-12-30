@@ -17,6 +17,8 @@
 
         # shellcheck disable=SC2059
         printf "''${BLUE}''${BOLD}==>''${ESC} Completed homebrew cleanup\n"
+
+        echo ""
       ''
   );
 }

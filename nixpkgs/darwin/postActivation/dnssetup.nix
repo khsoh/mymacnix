@@ -98,6 +98,8 @@
           printf "''${RED}''${BOLD}...!!!CORRUPTED mobileconfig file: $CFGFILE''${ESC}\n"
         fi
         rm -f "$TMPCFG"
+
+        echo ""
       ''
   );
 }

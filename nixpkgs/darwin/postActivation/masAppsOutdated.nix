@@ -17,6 +17,9 @@ in
     lib.mkIf config.programs.mas.enable
       # bash
       ''
+        # shellcheck disable=SC2059
+        printf "''${GREEN}''${BOLD}======== Detecting for MAS app upgrades ========''${ESC}\n"
+
         MAS=${pkgs.mas}/bin/mas
         TARGET_FILE="/tmp/masapps_upgrades"
         : > "$TARGET_FILE"
@@ -33,5 +36,8 @@ in
             fi
           done
         done
+
+        echo ""
+        sleep 10
       '';
 }
