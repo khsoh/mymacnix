@@ -40,6 +40,7 @@ let
     "gfxstream" = {
       url = <nixpkgs>;
       ignoredCommits = [
+        "060cb18a61fd"
         "f4b8fa8a823e"
       ];
       postPatch = ''
