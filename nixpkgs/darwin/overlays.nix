@@ -40,6 +40,7 @@ let
     "gfxstream" = {
       url = <nixpkgs>;
       ignoredCommits = [
+        "c844c7349079"
         "6c59ec34264d"
         "060cb18a61fd"
         "f4b8fa8a823e"
